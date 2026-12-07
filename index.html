@@ -141,35 +141,16 @@ section{position:relative;padding:72px 20px}
 
 /* ---------- PRIMEIRO ANO ---------- */
 .ano{overflow:hidden}
-.trilha{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 26px;margin:0 -20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.trilha::-webkit-scrollbar{display:none}
-.mes{flex:0 0 min(62vw,240px);scroll-snap-align:center;background:#fff;padding:9px 9px 12px;box-shadow:0 12px 24px rgba(90,50,32,.16);position:relative}
+.trilha{overflow:hidden;margin:0 -20px;padding:30px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.esteira{display:flex;gap:18px;width:max-content;padding-right:18px;animation:esteira 55s linear infinite}
+.trilha:hover .esteira{animation-play-state:paused}
+@keyframes esteira{to{transform:translateX(-50%)}}
+.mes{flex:0 0 min(58vw,230px);background:#fff;padding:9px 9px 12px;box-shadow:0 12px 24px rgba(90,50,32,.16);position:relative}
 .mes:nth-child(3n+1){transform:rotate(-2deg)}.mes:nth-child(3n+2){transform:rotate(1.5deg)}
 .mes img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .mes .fita{position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(228,127,156,.55);transform:rotate(-3deg)}
 .mes p{font-family:Sacramento,cursive;font-size:25px;text-align:center;color:var(--couro);line-height:1.1;margin-top:5px}
-.dica{text-align:center;font-size:13px;font-weight:700;color:#8a6a55}
 
-
-/* ---------- RSVP ---------- */
-.rsvp{background:var(--couro);color:var(--papel)}
-.rsvp .titulo{color:var(--mel)}.rsvp .titulo small{color:var(--rosa-claro)}.rsvp .sub{color:rgba(248,237,220,.85)}
-form{width:min(100%,520px);margin:30px auto 0;display:grid;gap:16px}
-label{font-weight:800;font-size:14px;letter-spacing:.04em}
-input[type=text],select,textarea{width:100%;margin-top:6px;font:600 16px Nunito,sans-serif;color:var(--tinta);background:var(--papel);border:0;border-radius:12px;padding:14px 14px;outline:none;box-shadow:inset 0 0 0 2px transparent}
-input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 2px var(--rosa)}
-.dias{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.dias label{flex:1 1 30%;cursor:pointer}
-.dias input{position:absolute;opacity:0}
-.dias span{display:block;text-align:center;padding:12px 6px;border-radius:12px;background:rgba(248,237,220,.08);outline:2px dashed rgba(233,181,111,.5);outline-offset:-5px;font-weight:800;transition:.2s}
-.dias span small{display:block;font-weight:600;font-size:12px;opacity:.75}
-.dias input:checked+span{background:var(--rosa-esc);outline-color:transparent;color:#fff}
-.dias input:focus-visible+span{box-shadow:0 0 0 3px var(--mel)}
-.contador{display:flex;align-items:center;gap:12px;margin-top:6px}
-.contador button{width:46px;height:46px;border-radius:50%;border:0;background:var(--papel);color:var(--couro);font:800 22px Nunito;cursor:pointer}
-.contador output{font-family:Rye,serif;font-size:28px;min-width:40px;text-align:center}
-.enviar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-6px}
-.aviso{text-align:center;font-weight:700;color:var(--mel);min-height:1.4em}
 
 /* ---------- RODAPÉ ---------- */
 footer{text-align:center;padding:60px 20px calc(50px + env(safe-area-inset-bottom));background:var(--couro-esc);color:var(--papel)}
@@ -183,7 +164,7 @@ footer p{opacity:.8;margin-top:8px}
 .zoom button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--papel);font:800 22px Nunito;cursor:pointer}
 
 /* música/som — botão de chapéu */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}.chuva{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}.chuva{display:none}.trilha{overflow-x:auto}}
 </style>
 </head>
 <body class="sem-js">
@@ -266,7 +247,6 @@ footer p{opacity:.8;margin-top:8px}
     </div>
     <div class="mapa revelar"><iframe title="Mapa do Recanto Vó Marina" src="https://maps.google.com/maps?q=-28.2944365,-48.7756842&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="botoes revelar">
-      <a class="btn btn-rosa" href="#rsvp">Confirmar presença</a>
       <a class="btn btn-couro" id="btn-mapa" href="https://maps.app.goo.gl/2XgQc15JdWiwiPv37" target="_blank" rel="noopener">📍 Como chegar</a>
       <a class="btn btn-couro" href="https://www.instagram.com/recanto_vo_marina" target="_blank" rel="noopener">🌿 Conhecer o sítio</a>
       <button class="btn btn-couro" id="btn-agenda" type="button">📅 Salvar na agenda</button>
@@ -296,8 +276,8 @@ footer p{opacity:.8;margin-top:8px}
 <section class="papel ano">
   <div class="cont">
     <h2 class="titulo revelar"><small>como passou rápido</small>Meu primeiro ano</h2>
-    <p class="sub revelar">Do primeiro dia até aqui. Arrasta pro lado →</p>
-    <div class="trilha" id="trilha">
+    <p class="sub revelar">Do primeiro dia até aqui.</p>
+    <div class="trilha" id="trilha"><div class="esteira">
       <figure class="mes"><span class="fita"></span><img src="img/ano-01.webp" alt="Olívia recém-nascida" loading="lazy"><p>cheguei!</p></figure>
       <figure class="mes"><span class="fita"></span><img src="img/ano-02.webp" alt="Olívia bebezinha" loading="lazy"><p>conhecendo o mundo</p></figure>
       <figure class="mes"><span class="fita"></span><img src="img/ano-03.webp" alt="Olívia de macacão de ursinho" loading="lazy"><p>ursinha</p></figure>
@@ -310,50 +290,24 @@ footer p{opacity:.8;margin-top:8px}
       <figure class="mes"><span class="fita"></span><img src="img/ano-10.webp" alt="Olívia com a boca suja de papinha" loading="lazy"><p>comilona</p></figure>
       <figure class="mes"><span class="fita"></span><img src="img/ano-11.webp" alt="Olívia de vestido vinho com lacinhos" loading="lazy"><p>toda arrumada</p></figure>
       <figure class="mes"><span class="fita"></span><img src="img/ano-12.webp" alt="Olívia em pé de vestidinho rosa" loading="lazy"><p>1 aninho!</p></figure>
-    </div>
-    <p class="dica">↔ arrasta</p>
-  </div>
+    
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-01.webp" alt="Olívia recém-nascida" loading="lazy" aria-hidden="true"><p>cheguei!</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-02.webp" alt="Olívia bebezinha" loading="lazy" aria-hidden="true"><p>conhecendo o mundo</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-03.webp" alt="Olívia de macacão de ursinho" loading="lazy" aria-hidden="true"><p>ursinha</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-04.webp" alt="Olívia de casaquinho rosa" loading="lazy" aria-hidden="true"><p>olhão</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-05.webp" alt="Olívia sorrindo de casaco rosa" loading="lazy" aria-hidden="true"><p>primeiro sorrisão</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-06.webp" alt="Olívia sorrindo para a câmera" loading="lazy" aria-hidden="true"><p>gracinha</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-07.webp" alt="Olívia rindo" loading="lazy" aria-hidden="true"><p>risada solta</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-08.webp" alt="Olívia de macacão de inverno" loading="lazy" aria-hidden="true"><p>friozinho</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-09.webp" alt="Olívia sentadinha de amarelo" loading="lazy" aria-hidden="true"><p>já sento sozinha</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-10.webp" alt="Olívia com a boca suja de papinha" loading="lazy" aria-hidden="true"><p>comilona</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-11.webp" alt="Olívia de vestido vinho com lacinhos" loading="lazy" aria-hidden="true"><p>toda arrumada</p></figure>
+      <figure class="mes" aria-hidden="true"><span class="fita"></span><img src="img/ano-12.webp" alt="Olívia em pé de vestidinho rosa" loading="lazy" aria-hidden="true"><p>1 aninho!</p></figure>
+    </div></div>
+      </div>
 </section>
 
 <div class="vaca"></div>
-
-<!-- ================= RSVP ================= -->
-<section class="rsvp" id="rsvp">
-  <div class="cont">
-    <h2 class="titulo revelar"><small>conta pra gente</small>Vai colar no rodeio?</h2>
-    <p class="sub revelar">Preenche aqui e manda a confirmação direto pro WhatsApp do papai ou da mamãe.</p>
-    <form id="form-rsvp" class="revelar" novalidate>
-      <label>Seu nome
-        <input type="text" id="r-nome" autocomplete="name" placeholder="Ex.: Tia Maria" required>
-      </label>
-      <div>
-        <label id="lbl-pessoas">Quantas pessoas (contando você)</label>
-        <div class="contador" role="group" aria-labelledby="lbl-pessoas">
-          <button type="button" data-passo="-1" aria-label="Menos uma pessoa">−</button>
-          <output id="r-pessoas">1</output>
-          <button type="button" data-passo="1" aria-label="Mais uma pessoa">+</button>
-        </div>
-      </div>
-      <div>
-        <span style="font-weight:800;font-size:14px">Quais dias você vem?</span>
-        <div class="dias">
-          <label><input type="checkbox" value="sexta 11/12"><span>Sexta<small>11/12</small></span></label>
-          <label><input type="checkbox" value="sábado 12/12"><span>Sábado<small>12/12</small></span></label>
-          <label><input type="checkbox" value="domingo 13/12"><span>Domingo<small>13/12</small></span></label>
-        </div>
-      </div>
-      <label>Recado pra Olívia (opcional)
-        <textarea id="r-recado" rows="3" placeholder="Deixa um carinho pra aniversariante"></textarea>
-      </label>
-      <span style="font-weight:800;font-size:14px;text-align:center">Mandar a confirmação pro WhatsApp do…</span>
-      <div class="enviar">
-        <button class="btn btn-rosa" type="submit" data-para="papai">🤠 Papai</button>
-        <button class="btn btn-rosa" type="submit" data-para="mamae">🩷 Mamãe</button>
-      </div>
-      <p class="aviso" id="r-aviso" role="status"></p>
-    </form>
-  </div>
-</section>
 
 <footer>
   <div class="cursiva">te esperamos, peão!</div>
@@ -435,26 +389,6 @@ document.getElementById("btn-agenda").addEventListener("click", () => {
   a.download = "festa-olivia.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
 
-/* RSVP */
-let pessoas = 1;
-const out = document.getElementById("r-pessoas");
-document.querySelectorAll(".contador button").forEach(b => b.addEventListener("click", () => {
-  pessoas = Math.min(30, Math.max(1, pessoas + Number(b.dataset.passo))); out.textContent = pessoas;
-}));
-document.getElementById("form-rsvp").addEventListener("submit", e => {
-  e.preventDefault();
-  const aviso = document.getElementById("r-aviso"), nome = document.getElementById("r-nome").value.trim();
-  const dias = [...document.querySelectorAll(".dias input:checked")].map(i => i.value);
-  const recado = document.getElementById("r-recado").value.trim();
-  if (!nome) { aviso.textContent = "Coloca seu nome pra gente saber quem é 🤠"; return; }
-  if (!dias.length) { aviso.textContent = "Marca pelo menos um dia que você vem."; return; }
-  const numero = FESTA.whatsapp[(e.submitter && e.submitter.dataset.para) || "mamae"];
-  let msg = `🤠 Presença confirmada na festa da Olívia!\n\nNome: ${nome}\nPessoas: ${pessoas}\nDias: ${dias.join(", ")}`;
-  if (recado) msg += `\n\nRecado pra Olívia: ${recado}`;
-  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  aviso.textContent = "Agora é só enviar a mensagem no WhatsApp. Te esperamos! 🩷";
-  chover(18);
-});
 </script>
 </body>
 </html>
