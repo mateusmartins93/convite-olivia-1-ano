@@ -168,6 +168,7 @@ input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 2px var(--rosa)}
 .contador{display:flex;align-items:center;gap:12px;margin-top:6px}
 .contador button{width:46px;height:46px;border-radius:50%;border:0;background:var(--papel);color:var(--couro);font:800 22px Nunito;cursor:pointer}
 .contador output{font-family:Rye,serif;font-size:28px;min-width:40px;text-align:center}
+.enviar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-6px}
 .aviso{text-align:center;font-weight:700;color:var(--mel);min-height:1.4em}
 
 /* ---------- RODAPÉ ---------- */
@@ -320,7 +321,7 @@ footer p{opacity:.8;margin-top:8px}
 <section class="rsvp" id="rsvp">
   <div class="cont">
     <h2 class="titulo revelar"><small>conta pra gente</small>Vai colar no rodeio?</h2>
-    <p class="sub revelar">Preenche aqui e a confirmação vai direto pro nosso WhatsApp.</p>
+    <p class="sub revelar">Preenche aqui e manda a confirmação direto pro WhatsApp do papai ou da mamãe.</p>
     <form id="form-rsvp" class="revelar" novalidate>
       <label>Seu nome
         <input type="text" id="r-nome" autocomplete="name" placeholder="Ex.: Tia Maria" required>
@@ -344,7 +345,11 @@ footer p{opacity:.8;margin-top:8px}
       <label>Recado pra Olívia (opcional)
         <textarea id="r-recado" rows="3" placeholder="Deixa um carinho pra aniversariante"></textarea>
       </label>
-      <button class="btn btn-rosa" type="submit">Confirmar pelo WhatsApp</button>
+      <span style="font-weight:800;font-size:14px;text-align:center">Mandar a confirmação pro WhatsApp do…</span>
+      <div class="enviar">
+        <button class="btn btn-rosa" type="submit" data-para="papai">🤠 Papai</button>
+        <button class="btn btn-rosa" type="submit" data-para="mamae">🩷 Mamãe</button>
+      </div>
       <p class="aviso" id="r-aviso" role="status"></p>
     </form>
   </div>
@@ -361,7 +366,7 @@ footer p{opacity:.8;margin-top:8px}
 <script>
 /* ======= DADOS DA FESTA — preencher aqui ======= */
 const FESTA = {
-  whatsapp: "",          // só números com DDI, ex.: "5548999999999"
+  whatsapp: { papai: "5548991098265", mamae: "5547996949435" },
   local: "Recanto Vó Marina",
   endereco: "Gangueri de Fora, Imaruí (SC)",
   mapa: "https://maps.app.goo.gl/2XgQc15JdWiwiPv37",
@@ -443,10 +448,10 @@ document.getElementById("form-rsvp").addEventListener("submit", e => {
   const recado = document.getElementById("r-recado").value.trim();
   if (!nome) { aviso.textContent = "Coloca seu nome pra gente saber quem é 🤠"; return; }
   if (!dias.length) { aviso.textContent = "Marca pelo menos um dia que você vem."; return; }
-  if (!FESTA.whatsapp) { aviso.textContent = "Confirmação abre em breve!"; return; }
+  const numero = FESTA.whatsapp[(e.submitter && e.submitter.dataset.para) || "mamae"];
   let msg = `🤠 Presença confirmada na festa da Olívia!\n\nNome: ${nome}\nPessoas: ${pessoas}\nDias: ${dias.join(", ")}`;
   if (recado) msg += `\n\nRecado pra Olívia: ${recado}`;
-  window.open(`https://wa.me/${FESTA.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   aviso.textContent = "Agora é só enviar a mensagem no WhatsApp. Te esperamos! 🩷";
   chover(18);
 });
